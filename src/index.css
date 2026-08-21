@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #3D0C11;
+  --color-amber: #E5A93B;
+  --color-offwhite: #FCFBF7;
+  --font-cinzel: "Cinzel Decorative", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-offwhite text-gray-900 font-montserrat antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-cinzel;
+  }
+}
