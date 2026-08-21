@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase } from '../supabaseClient';
+import defaultHeroImg from '../assets/shop.jpg';
 
 export interface MenuItem {
   id: string;
@@ -40,7 +41,7 @@ export interface CMSData {
 const defaultCMSData: CMSData = {
   heroTitle: "MURLIWALA",
   heroSubtitle: "SWEETS & NAMKEEN",
-  heroImage: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=2000&auto=format&fit=crop",
+  heroImage: defaultHeroImg,
   contactEmail: "enquiry@murliwala.com",
   contactPhone: "+91 98765 43210",
   menuItems: [],
