@@ -2,7 +2,6 @@ import React from 'react';
 import { Star, ChevronRight } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
 import { Link } from 'react-router-dom';
-import heroImg from '../assets/hero.png';
 
 const Home: React.FC = () => {
   const { cmsData } = useCMS();
@@ -22,7 +21,7 @@ const Home: React.FC = () => {
       <section className="relative h-[80vh] md:h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0 bg-black">
           <img 
-            src={heroImg} 
+            src={cmsData.heroImage} 
             alt="Murliwala Sweets Background" 
             className="w-full h-full object-cover filter brightness-[0.4] opacity-80"
           />
