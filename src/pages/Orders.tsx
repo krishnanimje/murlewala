@@ -44,7 +44,7 @@ const Orders: React.FC = () => {
       await addBulkOrder(parsedData.data);
       alert('Thank you for your enquiry. Our corporate team will contact you shortly.');
       setFormData({ name: '', phone: '', location: '', orderType: 'Sweets', itemName: '', quantityKg: 0, details: '' });
-    } catch (error) {
+    } catch (_error) {
       alert('Failed to place order. Please try again.');
     }
   };
