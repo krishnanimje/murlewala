@@ -1,9 +1,19 @@
 import React, { useState } from 'react';
+import { ShoppingBag, Check } from 'lucide-react';
 import { useCMS, type MenuItem } from '../context/CMSContext';
+import { useCart } from '../context/CartContext';
 
 const Menu: React.FC = () => {
   const { cmsData } = useCMS();
+  const { addToCart } = useCart();
   const [activeTab, setActiveTab] = useState<'snacks' | 'hot_sweets' | 'evergreen' | 'sandwiches'>('snacks');
+  const [addedItemId, setAddedItemId] = useState<string | null>(null);
+
+  const handleAddToCart = (item: MenuItem) => {
+    addToCart({ ...item, quantity: 1 });
+    setAddedItemId(item.id);
+    setTimeout(() => setAddedItemId(null), 1000);
+  };
 
   const tabs = [
     { id: 'snacks', label: 'Snacks & Breakfast' },
@@ -56,11 +66,33 @@ const Menu: React.FC = () => {
                   ₹{item.price}
                 </div>
               </div>
-              <div className="p-4 md:p-8">
-                <h3 className="text-lg md:text-2xl font-cinzel text-crimson mb-1 md:mb-3">{item.name}</h3>
-                <p className="text-gray-600 leading-relaxed line-clamp-2 md:line-clamp-none text-xs md:text-base">
-                  {item.description}
-                </p>
+              <div className="p-4 md:p-6 flex flex-col justify-between h-[140px] md:h-[180px]">
+                <div>
+                  <h3 className="text-lg md:text-2xl font-cinzel text-crimson mb-1 md:mb-2">{item.name}</h3>
+                  <p className="text-gray-600 leading-relaxed line-clamp-2 text-xs md:text-sm">
+                    {item.description}
+                  </p>
+                </div>
+                <button
+                  onClick={() => handleAddToCart(item)}
+                  className={`mt-4 flex items-center justify-center gap-2 w-full py-2 md:py-3 rounded-lg font-bold uppercase tracking-wider text-xs md:text-sm transition-all duration-300 ${
+                    addedItemId === item.id
+                      ? 'bg-green-500 text-white shadow-lg scale-105'
+                      : 'bg-amber text-crimson hover:bg-yellow-400'
+                  }`}
+                >
+                  {addedItemId === item.id ? (
+                    <>
+                      <Check size={16} />
+                      Added to Cart
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag size={16} />
+                      Add to Cart
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           ))}

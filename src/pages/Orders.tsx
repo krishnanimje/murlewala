@@ -50,14 +50,13 @@ const Orders: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white">
       {/* Header */}
-      <div className="bg-crimson text-offwhite py-24 px-4 text-center">
-        <h1 className="text-4xl md:text-6xl font-cinzel mb-4">Place an Order</h1>
+      <div className="bg-crimson text-offwhite py-16 px-4 text-center">
+        <h2 className="text-4xl md:text-5xl font-cinzel mb-4">Bulk Orders & Enquiry</h2>
         <div className="h-1 w-24 bg-amber mx-auto rounded-full mb-6"></div>
         <p className="max-w-2xl mx-auto text-lg opacity-90 font-light">
-          Order your favorite sweets and namkeen directly from us. 
-          Perfect for daily cravings, festivals, and special occasions.
+          For large orders, corporate gifting, and special events, request a quote below.
         </p>
       </div>
 

@@ -7,6 +7,8 @@ import Orders from './pages/Orders';
 import AdminDashboard from './pages/AdminDashboard';
 import { supabase } from './supabaseClient';
 
+import { CartProvider } from './context/CartContext';
+
 function App() {
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -31,19 +33,22 @@ function App() {
   }
 
   return (
-    <Router>
-      <Layout onAdminAuth={() => setIsAdminAuthenticated(true)} isAdminAuthenticated={isAdminAuthenticated}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/menu" element={<Menu />} />
-          <Route path="/orders" element={<Orders />} />
-          <Route 
-            path="/admin" 
-            element={isAdminAuthenticated ? <AdminDashboard /> : <Navigate to="/" replace />} 
-          />
-        </Routes>
-      </Layout>
-    </Router>
+    <CartProvider>
+      <Router>
+        <Layout onAdminAuth={() => setIsAdminAuthenticated(true)} isAdminAuthenticated={isAdminAuthenticated}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            {/* Redirect old routes to the unified home page */}
+            <Route path="/menu" element={<Navigate to="/#menu" replace />} />
+            <Route path="/orders" element={<Navigate to="/#orders" replace />} />
+            <Route 
+              path="/admin" 
+              element={isAdminAuthenticated ? <AdminDashboard /> : <Navigate to="/" replace />} 
+            />
+          </Routes>
+        </Layout>
+      </Router>
+    </CartProvider>
   );
 }
 

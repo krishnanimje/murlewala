@@ -1,10 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Star, ChevronRight } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
-import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import MenuComponent from './Menu';
+import OrdersComponent from './Orders';
 
 const Home: React.FC = () => {
   const { cmsData } = useCMS();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        setTimeout(() => element.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
 
   const reviews = [
     { id: 1, name: "Rahul S.", text: "Best Kaju Katli in Indore, hands down! The purity is unmatched.", rating: 5 },
@@ -38,49 +53,20 @@ const Home: React.FC = () => {
             Experience the royal taste of Malwa with our handcrafted sweets and authentic namkeen, 
             made with pure ghee and generations of love.
           </p>
-          <Link to="/menu" className="group inline-flex items-center gap-3 bg-amber text-crimson px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(229,169,59,0.4)]">
+          <button onClick={() => {
+            const el = document.getElementById('menu');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }} className="group inline-flex items-center gap-3 bg-amber text-crimson px-8 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-white transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(229,169,59,0.4)] cursor-pointer border-none outline-none">
             Explore Menu
             <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
+          </button>
         </div>
       </section>
 
-      {/* Featured Menu Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-cinzel text-crimson mb-4">Our Menu</h2>
-            <div className="h-1 w-24 bg-amber mx-auto rounded-full mb-8"></div>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-8">
-            {cmsData.menuItems.slice(0, 6).map((item) => (
-              <div key={item.id} className="bg-offwhite rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 group">
-                <div className="h-40 md:h-64 overflow-hidden relative">
-                  <img 
-                    src={item.imageUrl} 
-                    alt={item.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute top-2 right-2 md:top-4 md:right-4 bg-amber text-crimson font-bold px-2 py-1 md:px-4 md:py-1 rounded-full shadow-lg text-xs md:text-base">
-                    ₹{item.price}
-                  </div>
-                </div>
-                <div className="p-4 md:p-8">
-                  <h3 className="text-lg md:text-2xl font-cinzel text-crimson mb-1 md:mb-3">{item.name}</h3>
-                  <p className="text-gray-600 leading-relaxed line-clamp-2 text-xs md:text-base">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-12">
-            <Link to="/menu" className="inline-block bg-crimson text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-red-800 transition-colors duration-300">
-              View Full Menu
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Full Menu Section (SPA) */}
+      <div id="menu">
+        <MenuComponent />
+      </div>
 
       {/* Legacy Timeline Section */}
       <section className="py-20 md:py-32 bg-offwhite">
@@ -173,6 +159,11 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Orders Section (SPA) */}
+      <div id="orders">
+        <OrdersComponent />
+      </div>
     </div>
   );
 };
